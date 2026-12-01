@@ -19,11 +19,15 @@ procedure Main is
    Input_Name : constant String := "input";
    Occurences : Map;
 
-   function Part_One return Integer is
-      Top_Three : array (1..3) of Cursor;
+   procedure Solution (Part_One, Part_Two : out Integer) is
+      type Three_Arr is range 1..3;
+      Top_Three : array (Three_Arr) of Cursor;
+      Bottom_Three : array (Three_Arr) of Cursor;
 
-      Result : Integer := 1;
    begin
+      Part_One := 1;
+      Part_Two := 1;
+
       for Pair in Occurences.Iterate loop 
          for I in Top_Three'Range loop
             if Top_Three (I) = No_Element
@@ -35,21 +39,7 @@ procedure Main is
                exit;
             end if;
          end loop;
-      end loop;
 
-      for I in Top_Three'Range loop
-         Result := Result * Key (Top_Three (I));
-      end loop;
-
-      return Result;
-   end Part_One;
-
-   function Part_Two return Integer is
-      Bottom_Three : array (1..3) of Cursor;
-
-      Result : Integer := 1;
-   begin
-      for Pair in Occurences.Iterate loop
          for I in Bottom_Three'Range loop
             if Bottom_Three (I) = No_Element
                or else Element (Pair) < Element (Bottom_Three (I)) then
@@ -62,16 +52,18 @@ procedure Main is
          end loop;
       end loop;
 
-      for I in Bottom_Three'Range loop
-         Result := Result * Key (Bottom_Three (I));
+      for I in Three_Arr loop
+         Part_One := Part_One * Key (Top_Three (I));
+         Part_Two := Part_Two * Key (Bottom_Three (I));
       end loop;
-
-      return Result;
-   end Part_Two;
+   end Solution;
 
    Pos : Cursor;
    Inserted : Boolean;
    Cur_Id : Integer;
+
+   Part_One : Integer;
+   Part_Two : Integer;
 begin
    Open (Input, In_File, Input_Name);
    while not End_Of_File (Input) loop
@@ -80,6 +72,7 @@ begin
       Occurences (Cur_Id) := Occurences (Cur_Id) + 1;
    end loop;
 
+   Solution (Part_One, Part_Two);
    Put_Line ("Part one: " & Part_One'Image);
    Put_Line ("Part two: " & Part_Two'Image);
 
