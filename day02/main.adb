@@ -31,7 +31,6 @@ procedure Main is
       end case;
    end Character_To_Color;
 
-   -- Also Part One
    function Part_One (Instructions : String) return Integer is
       Cur : Color;
       Prev : Color := Red;
